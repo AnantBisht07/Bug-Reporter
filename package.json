@@ -1,0 +1,22 @@
+{
+  "name": "bug-reporter",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces"
+  },
+  "description": "apps/extension → Chrome extension\r apps/api → Go backend\r packages/* → shared contracts and logic\r docs → architecture, flows, API notes",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

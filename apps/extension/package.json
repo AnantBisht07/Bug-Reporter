@@ -1,0 +1,23 @@
+{
+  "name": "extension",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "plasmo dev",
+    "build": "plasmo build",
+    "package": "plasmo package",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@repo/shared-types": "*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.280",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "plasmo": "^0.90.4",
+    "typescript": "^5.6.3"
+  }
+}

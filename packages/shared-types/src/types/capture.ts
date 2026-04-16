@@ -1,38 +1,34 @@
-// console events 
 export interface ConsoleEvent {
-    type: 'log' | 'warn' | 'error' | 'runtime',
-    message: string,
-    timestamp: number;
+  type: "log" | "warn" | "error" | "runtime"
+  message: string
+  timestamp: number
+  stack?: string
 }
 
-// failed api/network request
 export interface NetworkFailure {
-    method: string;
-    url: string;
-    status: number;
-    timestamp: number;
+  method: string
+  url: string
+  status: number
+  timestamp: number
 }
 
-// dom context
 export interface DomContext {
-    selectedText?: string; // helps us to know what content user was saw, like this text is wrong or copy paste not working
-    selectorHint?: string; // CSS selector for the elem the user interacter with, like button, form etc.
+  selectedText?: string
+  selectorHint?: string
 }
 
-// info about user's environment
 export interface PageMetadata {
-    url: string; // where bug happened
-    title: string; // page title
-    viewport: string; // screen size
-    userAgent: string; // device/browser info
+  url: string
+  title: string
+  viewport: string
+  userAgent: string
 }
 
-// full bug report
 export interface BugCapturePayload {
-    page: PageMetadata; // where and on what device the bug occurred
-    dom: DomContext; //
-    consoleEvents: ConsoleEvent[]; // array of console logs
-    networkFailures: NetworkFailure[]; // api issues
-    userNote: string; // Human context - what they expected vs what happened
-    screenshotDataUrl?: string; // base64 image, visul proof of the bug
+  page: PageMetadata
+  dom: DomContext
+  consoleEvents: ConsoleEvent[]
+  networkFailures: NetworkFailure[]
+  userNote: string
+  screenshotDataUrl?: string
 }

@@ -17,7 +17,7 @@
     }
   },
   "version": "1.0.0",
-  "name": "DEV | ",
+  "name": "DEV | Bug Reporter",
   "background": {
     "service_worker": "./static/background/index.ts"
   },
@@ -25,7 +25,10 @@
     "default_path": "./sidepanel.html"
   },
   "permissions": [
-    "sidePanel"
+    "scripting",
+    "sidePanel",
+    "activeTab",
+    "tabs"
   ],
   "content_scripts": [
     {
@@ -34,7 +37,11 @@
       ],
       "js": [
         "..\\contents\\index.ts"
-      ]
+      ],
+      "run_at": "document_start"
     }
+  ],
+  "host_permissions": [
+    "<all_urls>"
   ]
 }
